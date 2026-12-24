@@ -41,7 +41,7 @@
 
   /* ---------- stage ---------- */
   #stageWrap{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
-  #frame{position:relative;flex:none;border-radius:26px;overflow:hidden;background:#f8cbd8;cursor:pointer;touch-action:none;
+  #frame{position:relative;flex:none;border-radius:26px;overflow:hidden;background:#f8cbd8;cursor:pointer;
     width:min(100cqw,80cqh);height:min(100cqh,125cqw);
     border:3px solid rgba(255,255,255,.85);
     box-shadow:0 18px 38px rgba(185,95,130,.32),0 4px 12px rgba(185,95,130,.18)}
@@ -55,25 +55,6 @@
   #stageImg.spinning{filter:blur(14px) saturate(1.5);transform:scale(1.1)}
   #stageImg.bite{animation:bite .45s cubic-bezier(.2,1.8,.4,1)}
   @keyframes bite{0%{transform:scale(1)}35%{transform:scale(.955) rotate(-.8deg)}70%{transform:scale(1.02)}100%{transform:scale(1)}}
-  #stageImg.cracked{filter:saturate(1.22) contrast(1.06) brightness(1.03)}
-  #biteCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-  #biteBar{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:4;pointer-events:none;
-    background:rgba(255,255,255,.35);opacity:0;transition:opacity .3s ease}
-  #biteBar.on{opacity:1}
-  #biteFill{height:100%;width:0;border-radius:0 3px 3px 0;
-    background:linear-gradient(90deg,#ffb3c6,#f4537c);transition:width .25s cubic-bezier(.2,1.4,.4,1)}
-  #shareBtn{position:absolute;right:12px;bottom:12px;z-index:6;display:none;border:none;cursor:pointer;
-    padding:8px 14px;border-radius:999px;font-family:inherit;font-size:15px;color:#fff;
-    background:linear-gradient(90deg,#ff9e5e,#f4537c);
-    box-shadow:0 4px 14px rgba(244,83,124,.5),inset 0 1px 0 rgba(255,255,255,.6)}
-  #shareBtn.on{display:block;animation:badgein2 .55s cubic-bezier(.2,1.8,.4,1)}
-  #shareBtn:active{transform:scale(.94)}
-  @keyframes badgein2{0%{transform:scale(0)}100%{transform:scale(1)}}
-  #toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.7);z-index:7;
-    padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.94);pointer-events:none;
-    box-shadow:0 8px 24px rgba(190,90,130,.4);font-size:20px;color:#c73a63;white-space:nowrap;
-    opacity:0;transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.8,.4,1)}
-  #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
   #rays{position:absolute;inset:-40%;pointer-events:none;opacity:0;
     background:repeating-conic-gradient(from 0deg,rgba(255,214,90,.5) 0deg 9deg,rgba(255,214,90,0) 9deg 22deg);
@@ -135,18 +116,12 @@
   #limited .lt1{font-size:12.5px;color:#c08a9a;letter-spacing:.05em}
   #limited .lt2{font-size:15.5px;color:#7a4055;line-height:1.25;max-width:9.5em}
   #openBtn{flex:1;border:none;cursor:pointer;border-radius:18px;font-family:inherit;
-    font-size:21px;letter-spacing:.1em;color:#fff;padding:0 8px;min-height:64px;white-space:nowrap;
+    font-size:23px;letter-spacing:.14em;color:#fff;padding:0 10px;min-height:64px;
     background:linear-gradient(180deg,#ff9eb8,#f4537c);
     box-shadow:0 8px 20px rgba(244,83,124,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(190,40,85,.45);
     transition:transform .12s ease,filter .12s ease}
   #openBtn:active{transform:scale(.965)}
   #openBtn:disabled{filter:saturate(.55) brightness(1.06);cursor:default}
-
-  /* ---------- goal line ---------- */
-  #goalRow{display:flex;align-items:baseline;gap:8px;flex:0 0 auto;padding:0 4px;
-    font-size:15px;color:#9a5a6e}
-  #goalText b{color:#f4537c;font-family:"Baloo 2",sans-serif;font-size:17px}
-  #eatenText{margin-left:auto;font-size:13.5px;color:#c08a9a;white-space:nowrap}
 
   /* ---------- collection strip ---------- */
   #grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;flex:0 0 auto}
@@ -181,29 +156,6 @@
     background:linear-gradient(180deg,#ff9eb8,#f4537c);
     box-shadow:0 6px 16px rgba(244,83,124,.45),inset 0 2px 0 rgba(255,255,255,.55)}
   .famCard button:active{transform:scale(.96)}
-  .famBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .famCard button.ghost{background:rgba(255,255,255,.9);color:#c73a63;
-    box-shadow:0 4px 12px rgba(190,110,140,.3),inset 0 0 0 2px #ffb3c6}
-
-  /* ---------- share card ---------- */
-  #shareOverlay{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:20px;
-    background:rgba(122,52,78,.5);backdrop-filter:blur(3px)}
-  #shareOverlay.on{display:grid}
-  .shareCard{background:#fff7fa;border-radius:26px;padding:16px;max-width:340px;width:100%;
-    text-align:center;box-shadow:0 24px 50px rgba(120,40,75,.45);
-    animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
-  .shareCard img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block;
-    box-shadow:0 6px 18px rgba(190,110,140,.3)}
-  .shareCard p{margin:11px 0 12px;font-size:14px;color:#b07a8a}
-  .shareBtns{display:flex;gap:10px;justify-content:center}
-  .shareBtns button,.shareBtns a{border:none;cursor:pointer;border-radius:999px;font-family:inherit;
-    font-size:17px;letter-spacing:.06em;color:#fff;padding:10px 26px;min-height:46px;
-    text-decoration:none;display:inline-flex;align-items:center;
-    background:linear-gradient(180deg,#ff9eb8,#f4537c);
-    box-shadow:0 6px 16px rgba(244,83,124,.45),inset 0 2px 0 rgba(255,255,255,.55)}
-  .shareBtns button.ghost{background:rgba(255,255,255,.9);color:#c73a63;
-    box-shadow:0 4px 12px rgba(190,110,140,.3),inset 0 0 0 2px #ffb3c6}
-  .shareBtns button:active,.shareBtns a:active{transform:scale(.96)}
 
   @media (prefers-reduced-motion:reduce){
     #frame.shake,#veil .q,#rays.on,#stageImg.bite{animation:none}
@@ -220,30 +172,24 @@
   </header>
 
   <div id="stageWrap">
-    <div id="frame" role="button" tabindex="0" aria-label="当前糖葫芦，按住滑动啃糖衣，啃完自动开新盒">
+    <div id="frame" role="button" tabindex="0" aria-label="当前糖葫芦，点一点咬一口">
       <img id="stageImg" alt="">
-      <canvas id="biteCanvas"></canvas>
       <div id="rays"></div>
       <div id="veil"><div class="q">？</div></div>
       <div id="flash"></div>
       <div id="newBadge">✨ 新款解锁</div>
       <div id="namePill"><span class="rdot" id="rDot"></span><span id="rName">经典山楂</span><span class="rar" id="rRar">普通</span></div>
-      <button id="shareBtn" type="button">📸 保存分享图</button>
-      <div id="toast"></div>
-      <div id="hint">👆 按住滑动，啃一口脆糖衣</div>
-      <div id="biteBar"><div id="biteFill"></div></div>
+      <div id="hint">👆 点一点，咬一口脆糖衣</div>
     </div>
   </div>
 
   <div id="actionRow">
     <button id="limited" type="button" class="locked" aria-label="今日限定卡">
       <span class="thumb"><img id="limImg" alt=""><span class="q">？</span></span>
-      <span><span class="lt1" id="limLabel">⭐ 今日限定</span><br><span class="lt2" id="limName">开盒有机会抽到</span></span>
+      <span><span class="lt1">⭐ 今日限定</span><br><span class="lt2" id="limName">开盒有机会抽到</span></span>
     </button>
     <button id="openBtn" type="button">开一盒 🎁</button>
   </div>
-
-  <div id="goalRow"><span id="goalText">还差 <b>11</b> 串集齐</span><span id="eatenText">已啃 0 串</span></div>
 
   <div id="grid" aria-label="图鉴"></div>
 </div>
@@ -255,21 +201,7 @@
     <img id="famCardImg" alt="糖葫芦全家福">
     <h2>🎉 12 款集齐啦！</h2>
     <p>糖葫芦全家福解锁，点右上角小圆图随时回看，还能上舞台哦</p>
-    <div class="famBtns">
-      <button id="famShare" type="button" class="ghost">📸 保存分享图</button>
-      <button id="famClose" type="button">继续开盒</button>
-    </div>
-  </div>
-</div>
-
-<div id="shareOverlay" role="dialog" aria-label="分享图">
-  <div class="shareCard">
-    <img id="shareImg" alt="糖葫芦盲盒分享图，长按保存">
-    <p>长按图片保存，发小红书 / 朋友圈晒一晒</p>
-    <div class="shareBtns">
-      <a id="shareDownload" download="tanghulu-share.png">⬇️ 下载</a>
-      <button id="shareClose" type="button" class="ghost">关闭</button>
-    </div>
+    <button id="famClose" type="button">继续开盒</button>
   </div>
 </div>
 
@@ -309,7 +241,7 @@ function todayLimited(){
 
 /* ================= save ================= */
 var SAVE_KEY='tanghulu-mini-v1';
-var save={owned:['hawthorn'],limited:[],sinceNew:0,celebrated:false,sound:true,stage:'hawthorn',eaten:0};
+var save={owned:['hawthorn'],limited:[],sinceNew:0,celebrated:false,sound:true,stage:'hawthorn'};
 try{
   var raw=localStorage.getItem(SAVE_KEY);
   if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){
@@ -318,7 +250,6 @@ try{
     if(Array.isArray(p.limited))save.limited=dedupe(p.limited.filter(function(k){return INFO[k]&&k.indexOf('muse')===0;}));
     if(typeof p.sinceNew==='number'&&isFinite(p.sinceNew))save.sinceNew=Math.max(0,Math.floor(p.sinceNew));
     save.celebrated=!!p.celebrated;save.sound=p.sound!==false;
-    if(typeof p.eaten==='number'&&isFinite(p.eaten))save.eaten=Math.max(0,Math.floor(p.eaten));
     if(p.stage&&INFO[p.stage])save.stage=p.stage;
   }}
 }catch(e){}
@@ -340,9 +271,6 @@ var namePill=$('namePill'),rDot=$('rDot'),rName=$('rName'),rRar=$('rRar'),newBad
 var openBtn=$('openBtn'),limitedBtn=$('limited'),limImg=$('limImg'),limName=$('limName');
 var grid=$('grid'),progN=$('progN'),soundBtn=$('soundBtn'),famBtn=$('famBtn');
 var famOverlay=$('famOverlay'),famBtnImg=$('famBtnImg'),famCardImg=$('famCardImg');
-var biteCanvas=$('biteCanvas'),biteBar=$('biteBar'),biteFill=$('biteFill'),toast=$('toast');
-var shareBtn=$('shareBtn'),goalText=$('goalText'),eatenText=$('eatenText'),limLabel=$('limLabel');
-var shareOverlay=$('shareOverlay'),shareImg=$('shareImg'),shareDownload=$('shareDownload');
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var stageKey=save.stage, opening=false, celebrating=false;
 
@@ -365,15 +293,14 @@ function ensureAudio(){
    and sounds scheduled while suspended play as soon as it resumes */
 function audioReady(){return save.sound&&!!AC;}
 /* crisp sugar-shell crackle */
-function crackle(intensity,bright){
+function crackle(intensity){
   if(!audioReady())return;
-  bright=bright||1;
   var t0=AC.currentTime,bursts=6+Math.floor(Math.random()*6);
   for(var i=0;i<bursts;i++){
     var src=AC.createBufferSource();src.buffer=noiseBuf;
-    src.playbackRate.value=(0.9+Math.random()*0.8)*bright;
+    src.playbackRate.value=0.9+Math.random()*0.8;
     var bp=AC.createBiquadFilter();bp.type='bandpass';
-    bp.frequency.value=(3200+Math.random()*4200)*bright;bp.Q.value=6;
+    bp.frequency.value=3200+Math.random()*4200;bp.Q.value=6;
     var g=AC.createGain(),t=t0+Math.random()*0.11,dur=0.015+Math.random()*0.03;
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(0.15*intensity*(0.5+Math.random()*0.8),t+0.003);
@@ -422,214 +349,24 @@ function showOnStage(key){
   rName.textContent=info.name;rRar.textContent=info.rar;
   rDot.style.background=RAR_COLOR[info.rar];
   namePill.classList.remove('pop');void namePill.offsetWidth;namePill.classList.add('pop');
-  shareBtn.classList.remove('on');
-  resetBites();
   refreshGridCurrent();
 }
 /* preload everything (small jpgs) so reveals never wait */
 Object.keys(INFO).forEach(function(k){var i=new Image();i.src=imgSrc(k);});
 
-/* ================= bite the sugar shell (core action) =================
-   Press / drag across the skewer: each bite cracks the sugar coating at
-   that spot (canvas overlay, whole photo untouched), crumbs fly, flesh
-   shows. Bite 5 splits the shell wide; bite 10 finishes the skewer,
-   counts it, and auto-opens a new box. */
-var BITES_TO_FINISH=10,BITES_TO_CRACK=5;
-var bites=[],crumbs=[],crumbRAF=0,finishing=false;
-var bctx=biteCanvas.getContext('2d');
-function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function sizeBiteCanvas(){
-  var w=frame.clientWidth,h=frame.clientHeight;if(!w||!h)return false;
-  var dpr=Math.min(window.devicePixelRatio||1,2);
-  if(biteCanvas.width!==Math.round(w*dpr)||biteCanvas.height!==Math.round(h*dpr)){
-    biteCanvas.width=Math.round(w*dpr);biteCanvas.height=Math.round(h*dpr);
-  }
-  bctx.setTransform(dpr,0,0,dpr,0,0);
-  return true;
-}
-function jaggedLine(rnd,x,y,ang,len,wobble){
-  var steps=3+Math.floor(rnd()*3),px=x,py=y;
-  bctx.beginPath();bctx.moveTo(px,py);
-  for(var i=1;i<=steps;i++){
-    var d=len*i/steps,a=ang+(rnd()-0.5)*wobble;
-    px=x+Math.cos(a)*d+(rnd()-0.5)*4;py=y+Math.sin(a)*d+(rnd()-0.5)*4;
-    bctx.lineTo(px,py);
-  }
-  bctx.stroke();
-  return [px,py];
-}
-function drawBite(b,W,H){
-  var rnd=mulberry(b.seed),x=b.x*W,y=b.y*H,r=W*0.045*(0.85+rnd()*0.4);
-  var big=b.n>=BITES_TO_CRACK;
-  /* cracks radiating from the bite */
-  var spokes=big?9:7;
-  for(var pass=0;pass<2;pass++){
-    var rnd2=mulberry(b.seed+7);
-    bctx.strokeStyle=pass===0?'rgba(120,45,70,.22)':'rgba(255,255,255,.72)';
-    bctx.lineWidth=pass===0?2.2:1.3;bctx.lineCap='round';
-    for(var i=0;i<spokes;i++){
-      var ang=rnd2()*Math.PI*2;
-      var len=r*(1.1+rnd2()*(big?3.4:1.9));
-      var end=jaggedLine(rnd2,x+(pass?0:1),y+(pass?0:1),ang,len,0.55);
-      if(rnd2()<0.55)jaggedLine(rnd2,end[0],end[1],ang+(rnd2()-0.5)*1.6,len*0.42,0.7);
-    }
-  }
-  /* exposed flesh: scalloped pale bite mark */
-  var lobes=6;
-  for(var j=0;j<lobes;j++){
-    var la=j/lobes*Math.PI*2+rnd()*0.5,lr=r*(0.34+rnd()*0.22);
-    var lx=x+Math.cos(la)*r*0.42,ly=y+Math.sin(la)*r*0.42;
-    bctx.beginPath();bctx.arc(lx,ly,lr,0,Math.PI*2);
-    bctx.fillStyle='rgba(255,240,212,.9)';bctx.fill();
-  }
-  bctx.beginPath();bctx.arc(x,y,r*0.52,0,Math.PI*2);
-  bctx.fillStyle='rgba(255,222,178,.95)';bctx.fill();
-  bctx.beginPath();bctx.arc(x-r*0.14,y-r*0.16,r*0.26,0,Math.PI*2);
-  bctx.fillStyle='rgba(255,248,230,.9)';bctx.fill();
-  bctx.beginPath();bctx.arc(x,y,r*0.62,0,Math.PI*2);
-  bctx.strokeStyle='rgba(255,255,255,.75)';bctx.lineWidth=1.6;bctx.stroke();
-}
-function drawBites(){
-  if(!sizeBiteCanvas())return;
-  var W=frame.clientWidth,H=frame.clientHeight;
-  bctx.clearRect(0,0,W,H);
-  /* from bite 5 the shell splits: crack web linking every bite */
-  if(bites.length>=BITES_TO_CRACK){
-    var rnd=mulberry(4242);
-    bctx.strokeStyle='rgba(255,255,255,.4)';bctx.lineWidth=1.5;bctx.lineCap='round';
-    for(var i=1;i<bites.length;i++){
-      var a=bites[i-1],c=bites[i];
-      var mx=(a.x+c.x)/2*W+(rnd()-0.5)*W*0.08,my=(a.y+c.y)/2*H+(rnd()-0.5)*H*0.08;
-      bctx.beginPath();bctx.moveTo(a.x*W,a.y*H);
-      bctx.lineTo(mx,my);bctx.lineTo(c.x*W,c.y*H);bctx.stroke();
-    }
-    bctx.strokeStyle='rgba(255,255,255,.4)';
-    for(var k=0;k<5;k++){
-      jaggedLine(rnd,W*(0.15+rnd()*0.7),H*(0.12+rnd()*0.76),rnd()*Math.PI*2,W*(0.22+rnd()*0.25),0.8);
-    }
-  }
-  bites.forEach(function(b){drawBite(b,W,H);});
-}
-var CRUMB_COLORS=['#ffffff','#ffd65a','#ffb3c6','#ffe9c9','#ff8fab'];
-function spawnCrumbs(x,y,n){
-  var W=frame.clientWidth,H=frame.clientHeight;
-  for(var i=0;i<n;i++){
-    var ang=Math.random()*Math.PI*2,sp=1+Math.random()*4.2;
-    crumbs.push({x:x*W,y:y*H,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-2.4,
-      rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.5,
-      size:2.5+Math.random()*5.5,life:1,decay:0.016+Math.random()*0.02,
-      color:CRUMB_COLORS[Math.floor(Math.random()*CRUMB_COLORS.length)]});
-  }
-  if(!crumbRAF)crumbRAF=requestAnimationFrame(crumbLoop);
-}
-function crumbLoop(){
-  crumbRAF=0;
-  drawBites();
-  crumbs=crumbs.filter(function(c){return c.life>0;});
-  crumbs.forEach(function(c){
-    c.x+=c.vx;c.y+=c.vy;c.vy+=0.32;c.vx*=0.985;c.rot+=c.vr;c.life-=c.decay;
-    bctx.save();bctx.translate(c.x,c.y);bctx.rotate(c.rot);
-    bctx.globalAlpha=Math.max(c.life,0);bctx.fillStyle=c.color;
-    bctx.beginPath();
-    bctx.moveTo(-c.size/2,c.size/2);bctx.lineTo(0,-c.size/2);bctx.lineTo(c.size/2,c.size/2);
-    bctx.closePath();bctx.fill();bctx.restore();
-  });
-  bctx.globalAlpha=1;
-  if(crumbs.length)crumbRAF=requestAnimationFrame(crumbLoop);
-  else drawBites();
-}
-function updateBiteUI(){
-  biteBar.classList.toggle('on',bites.length>0);
-  biteFill.style.width=(bites.length/BITES_TO_FINISH*100)+'%';
-  stageImg.classList.toggle('cracked',bites.length>=BITES_TO_CRACK);
-  refreshEaten();
-}
-function resetBites(){
-  bites=[];crumbs=[];finishing=false;
-  if(crumbRAF){cancelAnimationFrame(crumbRAF);crumbRAF=0;}
-  drawBites();updateBiteUI();
-}
-var toastTimer=0;
-function showToast(text){
-  toast.textContent=text;toast.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){toast.classList.remove('on');},1500);
-}
-function biteAt(x,y){
-  if(opening||celebrating||finishing)return;
-  if(shareOverlay.classList.contains('on'))return;
+/* tap the stage: bite the sugar shell */
+function bite(){
+  if(opening||celebrating)return;
   ensureAudio();
   hint.classList.add('gone');
-  var n=bites.length+1;
-  bites.push({x:x,y:y,n:n,seed:Math.floor(Math.random()*1e9)});
-  drawBites();updateBiteUI();
-  spawnCrumbs(x,y,reduced?4:(n>=BITES_TO_FINISH?42:n===BITES_TO_CRACK?30:14));
   stageImg.classList.remove('bite');void stageImg.offsetWidth;stageImg.classList.add('bite');
-  /* graded crunch: deeper and louder as the shell gives way */
-  crackle(0.75+n*0.07,1.12-n*0.035);
-  popTone(320+n*26,600+n*30,0.14,0.06+n*0.004);
-  buzz(n===BITES_TO_CRACK?[16,40,20]:8+n);
-  if(n===BITES_TO_CRACK){
-    setTimeout(function(){crackle(1.25,0.8);},90);
-    setTimeout(function(){crackle(1.05,0.72);},210);
-    showToast('💥 糖衣裂开啦！');
-    confetti(18);
-  }
-  if(n>=BITES_TO_FINISH){
-    finishing=true;
-    save.eaten++;persist();refreshEaten();
-    chime(3);crackle(1.5,0.75);buzz([18,60,18,60,28]);
-    confetti(40);
-    showToast('🍡 啃完一串！已啃 '+save.eaten+' 串');
-    setTimeout(function(){finishing=false;openBox();},950);
-  }
+  crackle(1);popTone(340,620,0.14,0.07);buzz(10);
 }
-/* press and drag to gnaw along the skewer */
-var gnawing=false,lastBiteX=0,lastBiteY=0,lastBiteT=0;
-function framePos(e){
-  var r=frame.getBoundingClientRect();
-  return {x:Math.min(Math.max((e.clientX-r.left)/r.width,0.02),0.98),
-          y:Math.min(Math.max((e.clientY-r.top)/r.height,0.02),0.98),w:r.width,h:r.height};
-}
-frame.addEventListener('pointerdown',function(e){
-  if(e.target===shareBtn)return;
-  var p=framePos(e);
-  gnawing=true;lastBiteX=p.x*p.w;lastBiteY=p.y*p.h;lastBiteT=Date.now();
-  try{frame.setPointerCapture(e.pointerId);}catch(err){}
-  biteAt(p.x,p.y);
-});
-frame.addEventListener('pointermove',function(e){
-  if(!gnawing)return;
-  var p=framePos(e),px=p.x*p.w,py=p.y*p.h;
-  var dist=Math.hypot(px-lastBiteX,py-lastBiteY);
-  if(dist>36&&Date.now()-lastBiteT>80){
-    lastBiteX=px;lastBiteY=py;lastBiteT=Date.now();
-    biteAt(p.x,p.y);
-  }
-});
-function endGnaw(){gnawing=false;}
-frame.addEventListener('pointerup',endGnaw);
-frame.addEventListener('pointercancel',endGnaw);
+frame.addEventListener('pointerdown',bite);
 frame.addEventListener('keydown',function(e){
-  if(e.key==='Enter'||e.key===' '){
-    e.preventDefault();
-    var t=0.18+bites.length*0.07; /* walk down the diagonal skewer */
-    biteAt(Math.min(t,0.86),Math.min(t*1.02,0.88));
-  }
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();bite();}
 });
 frame.addEventListener('contextmenu',function(e){e.preventDefault();});
-window.addEventListener('resize',function(){drawBites();});
-
-/* ================= goal line ================= */
-function refreshGoal(){
-  var left=12-save.owned.length;
-  goalText.innerHTML=left>0?'还差 <b>'+left+'</b> 串集齐':'🎉 12 串全部集齐啦';
-  refreshEaten();
-}
-function refreshEaten(){
-  eatenText.textContent='已啃 '+save.eaten+' 串'+
-    (bites.length>0&&bites.length<BITES_TO_FINISH?' · 这串咬了 '+bites.length+'/'+BITES_TO_FINISH+' 口':'');
-}
 
 /* ================= collection grid ================= */
 var cellEls={};
@@ -645,7 +382,7 @@ ITEMS.forEach(function(it){
   cellDot.style.background=RAR_COLOR[it[2]];
   b.appendChild(cellImg);b.appendChild(cellQ);b.appendChild(cellDot);
   b.addEventListener('click',function(){
-    if(opening||celebrating||finishing||save.owned.indexOf(key)<0)return;
+    if(opening||celebrating||save.owned.indexOf(key)<0)return;
     ensureAudio();crackle(0.8);buzz(8);
     newBadge.classList.remove('on');rays.classList.remove('on');
     showOnStage(key);
@@ -662,7 +399,6 @@ function refreshGrid(justGot){
     if(justGot===key){el.classList.remove('justgot');void el.offsetWidth;el.classList.add('justgot');}
   });
   progN.textContent=save.owned.length;
-  refreshGoal();
   famBtn.style.display=save.owned.length>=12?'block':'none';
   refreshGridCurrent();
 }
@@ -678,23 +414,17 @@ function checkLimitedDay(){
   var k=todayLimited();
   if(k!==limKey){limKey=k;refreshLimited();}
 }
-setInterval(function(){checkLimitedDay();refreshLimitedLabel();},30000);
-function refreshLimitedLabel(){
-  var now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
-  var mins=Math.max(1,Math.round((mid-now)/60000));
-  limLabel.textContent='⭐ 今日限定 · 还剩 '+(mins>=60?Math.floor(mins/60)+' 小时':mins+' 分钟');
-}
+setInterval(checkLimitedDay,30000);
 function refreshLimited(){
   var got=save.limited.indexOf(limKey)>=0;
   limImg.src=imgSrc(limKey);
   limImg.alt=got?INFO[limKey].name:'';
   limitedBtn.classList.toggle('locked',!got);
   limName.textContent=got?INFO[limKey].name+' ✓':'开盒有机会抽到';
-  refreshLimitedLabel();
 }
 limitedBtn.addEventListener('click',function(){
   checkLimitedDay();
-  if(opening||celebrating||finishing||save.limited.indexOf(limKey)<0)return;
+  if(opening||celebrating||save.limited.indexOf(limKey)<0)return;
   ensureAudio();crackle(0.8);buzz(8);
   newBadge.classList.remove('on');rays.classList.remove('on');
   showOnStage(limKey);
@@ -744,14 +474,12 @@ function drawKey(){
   return weightedPick(ITEMS);
 }
 
-function openBox(){
+openBtn.addEventListener('click',function(){
   if(opening||celebrating)return;
   ensureAudio();
   checkLimitedDay();
-  opening=true;openBtn.disabled=true;openBtn.textContent='摇盒中…';
+  opening=true;openBtn.disabled=true;openBtn.textContent='开盒中…';
   newBadge.classList.remove('on');rays.classList.remove('on');
-  shareBtn.classList.remove('on');
-  resetBites();
   hint.classList.add('gone');
 
   var key=drawKey();
@@ -769,8 +497,7 @@ function openBox(){
     stageImg.src=imgSrc(ITEMS[Math.floor(Math.random()*ITEMS.length)][0]);
   },90);
   crackle(1);buzz([10,50,10]);
-  /* sugar-paper rustle while shaking the box */
-  var tickInt=setInterval(function(){crackle(0.4,0.55);buzz(4);},170);
+  var tickInt=setInterval(function(){crackle(0.45);},170);
 
   setTimeout(function(){
     clearInterval(spinInt);clearInterval(tickInt);
@@ -803,109 +530,12 @@ function openBox(){
     }
     persist();
     opening=false;openBtn.disabled=false;openBtn.textContent='开一盒 🎁';
-    /* new / limited / legend / hidden pulls get a share card */
-    if(isNew||tier>=3){
-      shareCtx={key:key,tag:isLimited?'⭐ 今日限定到手':(isNew?'✨ 新款解锁':'🎉 欧气爆棚')};
-      shareBtn.classList.add('on');
-    }
 
     if(completedNow){
       celebrating=true;
       setTimeout(function(){showCelebration();},900);
     }
   },wait);
-}
-openBtn.addEventListener('click',openBox);
-
-/* ================= share card (900x1200) ================= */
-var shareCtx=null;
-var SHARE_URL='https://syj-2006.github.io/tanghulu-blind-box-lite/';
-function roundRectPath(c,x,y,w,h,r){
-  c.beginPath();
-  c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.arcTo(x+w,y,x+w,y+r,r);
-  c.lineTo(x+w,y+h-r);c.arcTo(x+w,y+h,x+w-r,y+h,r);
-  c.lineTo(x+r,y+h);c.arcTo(x,y+h,x,y+h-r,r);
-  c.lineTo(x,y+r);c.arcTo(x,y,x+r,y,r);c.closePath();
-}
-function makeShareCard(ctx){
-  ensureAudio();crackle(0.8);
-  var info=INFO[ctx.key];
-  var img=new Image();
-  img.onload=function(){
-    var draw=function(){
-      var cv=document.createElement('canvas');cv.width=900;cv.height=1200;
-      var c=cv.getContext('2d');
-      var grad=c.createLinearGradient(0,0,0,1200);
-      grad.addColorStop(0,'#fff6f8');grad.addColorStop(0.55,'#ffd9e5');grad.addColorStop(1,'#ffc9da');
-      c.fillStyle=grad;c.fillRect(0,0,900,1200);
-      /* gingham dots */
-      c.fillStyle='rgba(255,255,255,.45)';
-      for(var gy=30;gy<1200;gy+=72)for(var gx=((gy/72)%2)*36+18;gx<900;gx+=72){
-        c.beginPath();c.arc(gx,gy,7,0,Math.PI*2);c.fill();
-      }
-      c.textAlign='center';
-      c.fillStyle='#8a4a5e';
-      c.font='52px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-      c.fillText('糖葫芦盲盒 · 极简版',450,92);
-      /* photo, cover-cropped into a rounded frame */
-      var ix=70,iy=130,iw=760,ih=690;
-      c.save();roundRectPath(c,ix,iy,iw,ih,36);c.clip();
-      var scale=Math.max(iw/img.naturalWidth,ih/img.naturalHeight);
-      var dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
-      c.drawImage(img,ix+(iw-dw)/2,iy+(ih-dh)/2,dw,dh);
-      c.restore();
-      c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=6;
-      roundRectPath(c,ix,iy,iw,ih,36);c.stroke();
-      /* tag pill over the photo corner */
-      c.font='34px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-      var tagW=c.measureText(ctx.tag).width+52;
-      c.fillStyle='rgba(244,83,124,.92)';
-      roundRectPath(c,450-tagW/2,iy+ih-30,tagW,60,30);c.fill();
-      c.fillStyle='#fff';c.fillText(ctx.tag,450,iy+ih+12);
-      /* name + rarity */
-      c.fillStyle='#7a4055';
-      c.font='66px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-      c.fillText(info.name,450,935);
-      c.font='36px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-      var rarText='● '+info.rar;
-      c.fillStyle=RAR_COLOR[info.rar];
-      c.fillText(rarText,450,995);
-      /* progress + eaten */
-      var left=12-save.owned.length;
-      c.fillStyle='#9a5a6e';
-      c.font='38px "ZCOOL KuaiLe","PingFang SC",sans-serif';
-      c.fillText('图鉴 '+save.owned.length+'/12'+(left>0?' · 还差 '+left+' 串集齐':' · 全部集齐 🎉')+
-        ' · 已啃 '+save.eaten+' 串',450,1062);
-      c.fillStyle='#c08a9a';
-      c.font='30px "Baloo 2","PingFang SC",sans-serif';
-      c.fillText(SHARE_URL.replace('https://',''),450,1132);
-      var url=cv.toDataURL('image/png');
-      shareImg.src=url;
-      shareDownload.href=url;
-      shareDownload.setAttribute('download','tanghulu-'+ctx.key+'.png');
-      shareOverlay.classList.add('on');
-      $('shareClose').focus();
-    };
-    if(document.fonts&&document.fonts.load){
-      Promise.race([
-        Promise.all([document.fonts.load('66px "ZCOOL KuaiLe"'),document.fonts.load('30px "Baloo 2"')]),
-        new Promise(function(res){setTimeout(res,700);})
-      ]).then(draw,draw);
-    }else draw();
-  };
-  img.src=imgSrc(ctx.key);
-}
-shareBtn.addEventListener('pointerdown',function(e){e.stopPropagation();});
-shareBtn.addEventListener('click',function(e){
-  e.stopPropagation();
-  if(shareCtx)makeShareCard(shareCtx);
-});
-$('shareClose').addEventListener('click',function(){shareOverlay.classList.remove('on');});
-shareOverlay.addEventListener('click',function(e){
-  if(e.target===shareOverlay)shareOverlay.classList.remove('on');
-});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&shareOverlay.classList.contains('on'))shareOverlay.classList.remove('on');
 });
 
 /* ================= family ================= */
@@ -926,9 +556,6 @@ function closeCelebration(toStage){
   }
 }
 $('famClose').addEventListener('click',function(){closeCelebration(true);});
-$('famShare').addEventListener('click',function(){
-  makeShareCard({key:'family',tag:'🎉 12 串集齐啦'});
-});
 famOverlay.addEventListener('click',function(e){
   if(e.target===famOverlay)closeCelebration(false);
 });
@@ -936,7 +563,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&famOverlay.classList.contains('on'))closeCelebration(false);
 });
 famBtn.addEventListener('click',function(){
-  if(opening||celebrating||finishing)return;
+  if(opening||celebrating)return;
   ensureAudio();crackle(0.8);
   celebrating=true;
   famOverlay.classList.add('on');
@@ -949,9 +576,8 @@ famCardImg.src=imgSrc('family');
 refreshGrid();
 refreshLimited();
 showOnStage(INFO[stageKey]?stageKey:'hawthorn');
-/* hint stays until the player has actually gnawed a skewer through */
-if(save.eaten>0)hint.classList.add('gone');
-requestAnimationFrame(function(){drawBites();});
+/* returning players don't need the first-bite hint again */
+if(save.owned.length>1||save.limited.length>0||save.sinceNew>0)hint.classList.add('gone');
 if(save.owned.length>=12&&!save.celebrated)showCelebration();
 })();
 </script>
